@@ -1,0 +1,7 @@
+/* Экспорт libpygosttls для компоновщиков GNU (Linux): наружу только интерфейс include/pygosttls.h. */
+{
+    global:
+        pygosttls_*;
+    local:
+        *;
+};

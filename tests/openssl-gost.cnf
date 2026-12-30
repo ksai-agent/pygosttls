@@ -1,0 +1,21 @@
+# Конфигурация OpenSSL для тестового стенда: подключает gost-engine.
+# Используется только сервером и генерацией сертификатов (tests/), не pygosttls.
+openssl_conf = openssl_def
+
+[openssl_def]
+engines = engine_section
+
+[engine_section]
+gost = gost_section
+
+[gost_section]
+engine_id = gost
+default_algorithms = ALL
+CRYPT_PARAMS = id-Gost28147-89-CryptoPro-A-ParamSet
+
+[req]
+distinguished_name = dn
+prompt = no
+
+[dn]
+CN = placeholder

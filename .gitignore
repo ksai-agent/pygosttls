@@ -1,0 +1,10 @@
+# Результаты сборки: воспроизводятся командами из README.
+/dist/
+/build/
+/python/pygosttls/lib/
+*.egg-info/
+__pycache__/
+*.pyc
+
+*.md
+!README.md

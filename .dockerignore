@@ -1,0 +1,10 @@
+# В контекст сборки попадает только то, что нужно для библиотеки и тестов.
+dist/
+build/
+CHAT.md
+CONTEXT.md
+**/__pycache__/
+*.pyc
+.git/
+python/pygosttls/lib/
+*.egg-info/

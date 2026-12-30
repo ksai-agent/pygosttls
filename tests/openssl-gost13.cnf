@@ -1,0 +1,26 @@
+# Конфигурация OpenSSL для тестового сервера ГОСТ TLS 1.3 (tests/server.py).
+# Рассчитана на OpenSSL с патчами gost-engine и провайдер gostprov из
+# /opt/gost-openssl (собираются в docker/test.Dockerfile). pygosttls её не использует.
+openssl_conf = openssl_def
+
+[openssl_def]
+providers = provider_sect
+ssl_conf = ssl_sect
+
+[provider_sect]
+default = default_sect
+gostprov = gost_sect
+
+[default_sect]
+activate = 1
+
+[gost_sect]
+activate = 1
+
+# Модуль ssl Python не умеет задавать наборы шифров TLS 1.3: они берутся отсюда.
+[ssl_sect]
+system_default = tls_defaults
+
+[tls_defaults]
+Ciphersuites = TLS_GOSTR341112_256_WITH_KUZNYECHIK_MGM_L:TLS_GOSTR341112_256_WITH_MAGMA_MGM_L:TLS_GOSTR341112_256_WITH_KUZNYECHIK_MGM_S:TLS_GOSTR341112_256_WITH_MAGMA_MGM_S
+Groups = GC256A:GC256B:GC256C:GC256D:GC512A:GC512B:GC512C

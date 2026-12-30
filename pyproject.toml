@@ -1,0 +1,42 @@
+# Пакет Python PyGOSTtls: привязка python/pygosttls и готовая libpygosttls внутри.
+#
+# Wheel собирается только в Docker, вместе с библиотекой для своей цели:
+#   docker build --platform linux/<арх> -f docker/build/linux.Dockerfile --target wheel --output type=local,dest=dist/wheels .
+# Исходный дистрибутив (sdist) не поддерживается: библиотека не собирается при установке.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Имя дистрибутива; pip сравнивает имена без учёта регистра. Импортируется как pygosttls.
+name = "PyGOSTtls"
+dynamic = ["version"]  # канон версии — файл VERSION
+description = "TLS для httpx через msspi и КриптоПро CSP: ГОСТ TLS 1.2 и 1.3, односторонний и двусторонний"
+readme = "README.md"
+license = "MIT"
+# msspi (тоже MIT) вшит в libpygosttls: его лицензия поставляется вместе с пакетом.
+license-files = ["LICENSE", "third_party/msspi/LICENSE"]
+requires-python = ">=3.9"
+# Нижние границы проверяются стендом pygosttls-test-min (docker/test.Dockerfile).
+# httpcore и anyio используются привязкой напрямую, а не только через httpx.
+dependencies = ["httpx>=0.27,<1", "httpcore>=1.0,<2", "anyio>=4.0"]
+keywords = ["tls", "gost", "cryptopro", "msspi", "httpx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.optional-dependencies]
+http2 = ["httpx[http2]"]
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["pygosttls"]
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.package-data]
+pygosttls = ["lib/*/*"]
