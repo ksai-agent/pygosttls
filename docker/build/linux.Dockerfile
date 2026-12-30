@@ -51,12 +51,16 @@ COPY --from=build /out/ /
 # В wheel попадает та же библиотека, что и в стадии artifact. Упаковка от
 # архитектуры не зависит и выполняется на платформе сборочной машины.
 FROM --platform=$BUILDPLATFORM python:3.13-slim-bookworm AS wheel-build
+# Инструменты упаковки — общие с macos/build.sh; auditwheel нужен только проверке для Linux.
+COPY docker/build/wheel-requirements.txt /wheel-requirements.txt
 RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore \
-        build==1.6.1 setuptools==84.2.1 auditwheel==6.8.2
+        -r /wheel-requirements.txt auditwheel==6.8.2
 WORKDIR /src
-COPY pyproject.toml setup.py README.md LICENSE VERSION ./
+# Права файлов задаются явно: лицензии попадают в wheel с теми правами, что у исходников,
+# а они зависят от umask того, кто клонировал репозиторий.
+COPY --chmod=644 pyproject.toml setup.py README.md LICENSE VERSION ./
 COPY python python
-COPY third_party/msspi/LICENSE third_party/msspi/LICENSE
+COPY --chmod=644 third_party/msspi/LICENSE third_party/msspi/LICENSE
 COPY --from=build /meta /meta
 COPY --from=build /out/libpygosttls.so /reference/libpygosttls.so
 # SOURCE_DATE_EPOCH: одинаковые исходники дают одинаковый файл.

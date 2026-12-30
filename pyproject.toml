@@ -1,7 +1,8 @@
 # Пакет Python PyGOSTtls: привязка python/pygosttls и готовая libpygosttls внутри.
 #
-# Wheel собирается только в Docker, вместе с библиотекой для своей цели:
+# Wheel собирается вместе с библиотекой для своей цели. Linux — только в Docker:
 #   docker build --platform linux/<арх> -f docker/build/linux.Dockerfile --target wheel --output type=local,dest=dist/wheels .
+# macOS — на самой macOS: sh macos/build.sh
 # Исходный дистрибутив (sdist) не поддерживается: библиотека не собирается при установке.
 [build-system]
 requires = ["setuptools>=77"]
@@ -24,6 +25,7 @@ keywords = ["tls", "gost", "cryptopro", "msspi", "httpx"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
     "Topic :: Security :: Cryptography",
     "Topic :: Internet :: WWW/HTTP",
 ]

@@ -1,0 +1,3 @@
+# Экспорт libpygosttls для компоновщика macOS: наружу только интерфейс include/pygosttls.h.
+# Аналог src/exports.map; имена символов C в Mach-O начинаются с подчёркивания.
+_pygosttls_*

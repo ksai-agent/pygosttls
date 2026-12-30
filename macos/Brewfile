@@ -1,0 +1,5 @@
+# Инструменты сборки для macOS: brew bundle --file macos/Brewfile
+# Компилятор и утилиты (clang, strip, codesign, otool) дают Xcode Command Line Tools:
+# xcode-select --install
+brew "cmake"
+brew "python"

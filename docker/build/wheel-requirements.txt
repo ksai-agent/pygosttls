@@ -1,0 +1,4 @@
+# Инструменты упаковки wheel — одни для всех целей: docker/build/linux.Dockerfile
+# и macos/build.sh. Версии закреплены: от них зависят байты wheel.
+build==1.6.1
+setuptools==84.2.1

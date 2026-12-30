@@ -1,6 +1,7 @@
 # Результаты сборки: воспроизводятся командами из README.
 /dist/
 /build/
+/release/
 /python/pygosttls/lib/
 *.egg-info/
 __pycache__/

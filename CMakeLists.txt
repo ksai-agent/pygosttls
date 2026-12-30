@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
 
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" PYGOSTTLS_VERSION LIMIT_COUNT 1)
+
+# Самая старая macOS, на которой загружается библиотека: 11.0 — первая версия для
+# Apple Silicon. От неё зависит метка платформы wheel (macos/build.sh читает её из
+# собранной библиотеки). Задаётся до project(); вне macOS переменная не действует.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Минимальная версия macOS")
+
 project(pygosttls VERSION ${PYGOSTTLS_VERSION} LANGUAGES CXX)
 
 include(cmake/targets.cmake)
@@ -63,11 +69,18 @@ elseif(PYGOSTTLS_OS STREQUAL "linux")
         -Wl,--no-undefined
         -Wl,-z,relro,-z,now
     )
+elseif(PYGOSTTLS_OS STREQUAL "macos")
+    # Рантайм C++ (libc++) входит в macOS и не вшивается. Неразрешённые символы
+    # компоновщик macOS считает ошибкой и без отдельного параметра.
+    target_link_options(pygosttls PRIVATE -Wl,-dead_strip)
 endif()
 
 if(PYGOSTTLS_OS STREQUAL "linux")
     # Наружу — только интерфейс include/pygosttls.h.
     target_link_options(pygosttls PRIVATE -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/src/exports.map)
+elseif(PYGOSTTLS_OS STREQUAL "macos")
+    target_link_options(pygosttls PRIVATE
+        -Wl,-exported_symbols_list,${CMAKE_CURRENT_SOURCE_DIR}/src/exports.macos)
 endif()
 
 set_target_properties(pygosttls PROPERTIES

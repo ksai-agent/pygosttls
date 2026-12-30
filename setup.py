@@ -2,8 +2,9 @@
 
 Пакет на чистом Python, но несёт готовую разделяемую библиотеку
 (python/pygosttls/lib/<цель>/), поэтому wheel получает метку платформы, а не
-«any». Метку задаёт сборочный образ цели через PYGOSTTLS_WHEEL_PLATFORM:
-она определяется версией glibc и архитектурой сборочной базы (см. docker/build/linux.Dockerfile).
+«any». Метку задаёт сборка цели через PYGOSTTLS_WHEEL_PLATFORM: для Linux она
+определяется версией glibc и архитектурой сборочной базы (docker/build/linux.Dockerfile),
+для macOS — минимальной версией системы и архитектурой библиотеки (macos/build.sh).
 """
 import os
 from pathlib import Path
@@ -27,8 +28,9 @@ class PlatformWheel(bdist_wheel):
         platform = os.environ.get("PYGOSTTLS_WHEEL_PLATFORM")
         if len(targets) != 1 or not platform:
             raise SystemExit(
-                "PyGOSTtls: wheel собирается в Docker вместе с библиотекой: "
-                "docker build -f docker/build/linux.Dockerfile --target wheel ... (см. README.md). "
+                "PyGOSTtls: wheel собирается вместе с библиотекой сборкой своей цели: "
+                "docker build -f docker/build/linux.Dockerfile --target wheel ... для Linux, "
+                "sh macos/build.sh для macOS (см. README.md). "
                 f"Найдено целей в {LIB_DIR}: {targets or 'нет'}; PYGOSTTLS_WHEEL_PLATFORM={platform!r}"
             )
         # Библиотека загружается через ctypes и не зависит от версии и ABI интерпретатора.
