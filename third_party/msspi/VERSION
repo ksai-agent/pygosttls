@@ -1,8 +1,0 @@
-Источник: https://github.com/deemru/msspi
-Коммит:   029e01adf94f1e64596f5afb7cddf469ce7754f3 (2026-12-13)
-Версия:   1.0.10
-Лицензия: MIT (LICENSE)
-
-Скопированы без изменений: src/, third_party/cprocsp/include/, LICENSE, README.md, MSSPI.md.
-Обновление: заменить эти файлы содержимым нужного коммита, исправить запись здесь,
-пересобрать библиотеку и выполнить tests/run.sh.

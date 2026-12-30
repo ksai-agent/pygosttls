@@ -47,6 +47,12 @@ OpenSSL в соединении не участвует.
 
 Всё выполняется в Docker из корня проекта.
 
+Исходники msspi подключены подмодулем git, поэтому репозиторий клонируют с `--recursive`. В уже сделанном клоне, где каталог `third_party/msspi` пуст, их получают так:
+
+```sh
+git submodule update --init
+```
+
 1. Собрать библиотеку. Дистрибутив КриптоПро для сборки не нужен.
 
    ```sh
@@ -102,6 +108,16 @@ OpenSSL в соединении не участвует.
    ```
 
 Демонстрационная лицензия КриптоПро CSP действует ограниченное время с момента установки, то есть со сборки образа `pygosttls-test`.
+
+### Обновление msspi
+
+Репозиторий хранит коммит msspi, из которого собирается библиотека; сам по себе он не меняется. Подмодуль следит за веткой `master` исходного проекта и переводится на её вершину командой:
+
+```sh
+git submodule update --remote third_party/msspi
+```
+
+После этого пересобирают библиотеку и wheel для каждой цели и повторяют проверки из этого раздела. Если они пройдены, новый коммит msspi фиксируют (`git add third_party/msspi`) и повышают версию в `VERSION`. Вернуться к записанному коммиту — `git submodule update third_party/msspi`.
 
 ## Использование
 
@@ -307,7 +323,7 @@ data = tls.read()                         # b"" — данных пока нет
 | `src/msspi_unit.cpp` | Сборка msspi без изменения его исходников; перенаправление его журнала |
 | `src/platform.h`, `src/platform/` | Граница ОС |
 | `src/exports.map` | Список экспортируемых символов |
-| `third_party/msspi/` | Исходники msspi (см. `third_party/msspi/VERSION`) |
+| `third_party/msspi/` | Исходники msspi: подмодуль git на [deemru/msspi](https://github.com/deemru/msspi), ветка `master`; коммит записан в репозитории (`git submodule status`), исходники не изменяются |
 | `cmake/targets.cmake` | Канонический перечень целевых платформ |
 | `docker/build/linux.Dockerfile` | Сборочное окружение Linux: библиотека (`--target artifact`) и wheel (`--target wheel`); архитектуру задаёт `--platform` |
 | `docker/build/check-artifact.sh`, `check-wheel.py` | Проверки собранной библиотеки и wheel |

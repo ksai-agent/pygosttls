@@ -1,0 +1,4 @@
+[submodule "third_party/msspi"]
+	path = third_party/msspi
+	url = https://github.com/deemru/msspi
+	branch = master

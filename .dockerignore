@@ -6,5 +6,7 @@ CONTEXT.md
 **/__pycache__/
 *.pyc
 .git/
+# Служебный файл подмодуля; исходники msspi в контекст входят.
+third_party/msspi/.git
 python/pygosttls/lib/
 *.egg-info/

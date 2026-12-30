@@ -10,6 +10,11 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
+# msspi — подмодуль git; без него каталог third_party/msspi пуст.
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/third_party/msspi/src/msspi.cpp")
+    message(FATAL_ERROR "Нет исходников msspi: выполните git submodule update --init")
+endif()
+
 set(CMAKE_CXX_STANDARD 11)          # как у msspi
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
